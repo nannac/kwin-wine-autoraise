@@ -62,14 +62,6 @@ To find a window's class, enable logging and run `journalctl --user -f | grep kw
 - It only reacts when the window switches to fullscreen. A game that stays windowed, or doesn't change anything while minimized, won't be restored.
 - Any watched window that switches to fullscreen while minimized will be raised, whatever the reason. If that's unwanted for an app, add it to the ignore list or use **Only these window classes**.
 
-## Building a release package
-
-```sh
-./build.sh   # creates dist/kwin-wine-autoraise-<version>.kwinscript
-```
-
-Pushing a tag such as `v1.0.0` makes the GitHub Actions workflow build the package and attach it to a GitHub release. Bump `Version` in `package/metadata.json` first.
-
 ## License
 
 [MIT](LICENSE)
