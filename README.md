@@ -1,35 +1,14 @@
 # kwin-wine-autoraise
 
-A KWin script for KDE Plasma 6. It restores a minimized Wine/Proton window when that window switches back to fullscreen.
-
-Its main use is games that should pop back up on their own. In **StarCraft II**, for example, the minimized game comes back to the front when a match is found, just as it does on Windows.
-
-## The problem
-
-You queue for a match in StarCraft II, minimize the game and do something else. On Windows, the game pops back up when the match is found. On Linux with Wine/Proton's Wayland driver, it stays minimized and you miss the start of the game.
+A KWin script for KDE Plasma 6 / Wayland that restores a minimized Wine/Proton window when a fullscreen trigger event happens, e.g. a game that is minimized while in queue will maximize when the game is found.
 
 ## How it works
 
-Under Wayland, an app can't un-minimize its own window, and Wine games generally don't ask the compositor to do it for them. Two things do happen, though:
+Under Wayland, an app can't un-minimize its own window, and Wine games generally don't ask the compositor to do it for them. Two things do happen, though. This script watches for a minimized window that switches to fullscreen, and restores and focuses it.
 
-1. Minimizing a fullscreen Wine window turns fullscreen off.
-2. Some games switch back to fullscreen when certain events happen, even while minimized. StarCraft II does this when a match is found and starts loading.
-
-This script watches for a minimized window that switches to fullscreen, and restores and focuses it.
-
-- **Event-driven.** It reacts to KWin window events and does no polling, so it costs nothing while idle.
-- **Works with any launcher.** Battle.net under Proton, Steam, Lutris, Heroic, Bottles and others all look the same to KWin.
+- **Event-driven.** It reacts to KWin window events and does no polling.
+- **Works with any launcher.** Games under Proton, Steam, Lutris, Heroic, Bottles and others all look the same to KWin.
 - **Doesn't depend on a game.** By default it watches every Wine/Proton window (window class ending in `.exe`), except launchers such as `battle.net.exe` and `steam.exe`. You can limit it to particular windows or add native windows in the settings.
-
-## Game support
-
-Whether a game benefits depends on whether it switches back to fullscreen while minimized when the event you care about happens. A game that does nothing while minimized won't trigger the script. Nothing happens, and there's no harm.
-
-| Game | Event | Status |
-| --- | --- | --- |
-| StarCraft II | Match found / loading screen | ✅ Tested (Plasma 6.8, Wayland, GE-Proton) |
-
-If you test another game, please open an issue or PR with the result. To check a game, see [Testing a game](#testing-a-game).
 
 ## Requirements
 
@@ -81,7 +60,6 @@ To find a window's class, enable logging and run `journalctl --user -f | grep kw
 ## Known limitations
 
 - It only reacts when the window switches to fullscreen. A game that stays windowed, or doesn't change anything while minimized, won't be restored.
-- In StarCraft II, loading a replay also switches to fullscreen, so the window comes back up then too.
 - Any watched window that switches to fullscreen while minimized will be raised, whatever the reason. If that's unwanted for an app, add it to the ignore list or use **Only these window classes**.
 
 ## Building a release package
