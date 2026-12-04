@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>WineAutoraiseConfigForm</class>
+ <widget class="QWidget" name="WineAutoraiseConfigForm">
+  <layout class="QFormLayout" name="formLayout">
+   <item row="0" column="0" colspan="2">
+    <widget class="QLabel" name="introLabel">
+     <property name="text">
+      <string>Restores a minimized game window when it switches to fullscreen, which games such as StarCraft II do when a match starts. Window classes are compared without regard to case; for Wine/Proton games the class is usually the .exe name, e.g. sc2_x64.exe.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QLabel" name="onlyLabel">
+     <property name="text">
+      <string>Only these window classes:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QLineEdit" name="kcfg_OnlyClasses">
+     <property name="placeholderText">
+      <string>Empty = every Wine/Proton (.exe) window</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="ignoreLabel">
+     <property name="text">
+      <string>Ignore these window classes:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="QLineEdit" name="kcfg_IgnoreClasses">
+     <property name="placeholderText">
+      <string>Comma-separated, e.g. battle.net.exe, steam.exe</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="QCheckBox" name="kcfg_Debug">
+     <property name="text">
+      <string>Log fullscreen changes to the journal (for troubleshooting)</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

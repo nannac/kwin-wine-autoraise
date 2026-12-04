@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "nannac"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "Restore a minimized Wine/Proton window when it switches back to fullscreen, e.g. StarCraft II when a match is found.",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows-script-test",
+        "Id": "kwin-wine-autoraise",
+        "License": "MIT",
+        "Name": "Wine game auto-raise",
+        "Version": "1.0.0",
+        "Website": "https://github.com/nannac/kwin-wine-autoraise"
+    },
+    "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}
